@@ -96,7 +96,7 @@ func (q Quota) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
 		quotaJSON
 		AvailableUnits Units `json:"available_units"`
-	}{quotaJSON: quotaJSON(q), AvailableUnits: q.AvailableUnits()})
+	}{quotaJSON: quotaJSON(q), AvailableUnits: q.EarnedUnits + q.CarriedUnits - q.UsedUnits})
 }
 
 type LeaveDay struct {
