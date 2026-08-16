@@ -404,7 +404,6 @@ func (s *Service) normalizeDays(employeeID, leaveType string, days []LeaveDay) (
 	seen := make(map[string]struct{}, len(normalized))
 	parts := make([]string, 0, len(normalized)+2)
 	parts = append(parts, employeeID, leaveType)
-	requestYear := 0
 	for _, item := range normalized {
 		day, err := time.Parse("2006-01-02", item.Date)
 		if err != nil {
@@ -426,10 +425,7 @@ func (s *Service) normalizeDays(employeeID, leaveType string, days []LeaveDay) (
 		default:
 			return nil, nil, "", domainError("invalid_argument", "请假时段必须是 full、am 或 pm")
 		}
-		if requestYear == 0 {
-			requestYear = day.Year()
-		}
-		allocations[requestYear] += units
+		allocations[day.Year()] += units
 		parts = append(parts, item.Date+":"+string(item.Part))
 	}
 	return normalized, allocations, strings.Join(parts, "|"), nil
